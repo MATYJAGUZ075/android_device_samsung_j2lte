@@ -1,5 +1,0 @@
-# Navegacion por botones fisicos por defecto.
-# Permitir cambiar a gestos desde Ajustes > Sistema > Gestos > Navegacion del sistema.
-on property:sys.boot_completed=1
-    exec -- /system/bin/cmd overlay enable com.android.internal.systemui.navbar.threebutton
-    exec -- /system/bin/settings put secure navigation_mode 0

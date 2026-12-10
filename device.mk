@@ -72,10 +72,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio_keys.kl:system/usr/keylayout/gpio_keys.kl \
     $(LOCAL_PATH)/keylayout/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl
 
-# Touch features — FIX-026: entrada retirada TEMPORALMENTE. Soong analiza
-# hardware/samsung/hidl/touch/Android.bp (presente en .module_paths) pero NO
-# emite el módulo al late-mk (0 menciones vs 32 de composer, run 32665631574).
-# Causa raíz bajo investigación (N2). Revertir cuando se resuelva.
+# Touch features: HAL vendor.lineage.touch (IKeyDisabler). Lo usa el
+# mecanismo nativo de LineageOS: LineageParts > Buttons > "Disable hardware
+# navigation keys" escribe FORCE_SHOW_NAVBAR y el HAL deshabilita el
+# touchkey (/sys/class/sec/sec_touchkey/input/enabled). Requiere registrar
+# hardware/samsung en PRODUCT_SOONG_NAMESPACES (ver BoardConfigCommon.mk,
+# FIX-026/N2): sin eso Soong analiza el bp pero no emite el modulo.
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch@1.0-service.samsung
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -151,12 +155,14 @@ PRODUCT_PACKAGES += \
 # (MTP / PTP / ADB / solo carga) y avisa con una notificacion al conectar el
 # cable, algo que A13 ya no ofrece.
 #
-# Navegacion por botones fisicos por defecto. Se puede cambiar a gestos desde Ajustes > Gestos.
-PRODUCT_PACKAGES += \
-
+# Navegacion: por defecto quedan solo los botones fisicos/capacitivos
+# (FORCE_SHOW_NAVBAR sin definir = 0). Para usar botones en pantalla o
+# gestos, el usuario lo activa en LineageParts > Buttons (disable_nav_keys)
+# y despues elige el modo en Ajustes > Gestos > System navigation, que
+# LineageOS solo muestra cuando hay barra en pantalla. Nada se fuerza en
+# cada boot: la eleccion del usuario persiste.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/privapp-permissions-j2lte-settings.xml:$(TARGET_COPY_OUT_PRODUCT)/privapp-permissions/j2lte-settings.xml \
-    $(LOCAL_PATH)/init/j2lte-gesture-nav.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/j2lte-gesture-nav.rc
+    $(LOCAL_PATH)/privapp-permissions-j2lte-settings.xml:$(TARGET_COPY_OUT_PRODUCT)/privapp-permissions/j2lte-settings.xml
 
 # Tema de negro puro (RRO sobre framework-res y sobre el launcher).
 #
