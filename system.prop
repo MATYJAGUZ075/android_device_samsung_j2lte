@@ -42,8 +42,6 @@
 # compilador de dex (dex2oat) baja a 192m para no tirar de 512 MB de RAM
 # durante el arranque, y se quita el segundo pase de dexopt.
 dalvik.vm.heapstartsize=8m
-dalvik.vm.heapgrowthlimit=96m
-dalvik.vm.heapsize=192m
 dalvik.vm.heaptargetutilization=0.5
 dalvik.vm.heapminfree=1m
 dalvik.vm.heapmaxfree=2m
