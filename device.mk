@@ -218,3 +218,11 @@ PRODUCT_COPY_FILES += \
 # build al generar build.prop con "found duplicate sysprop assignments".
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/j2lte-art.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/j2lte-art.rc
+
+# Dalvik heap (Android 13 defaults: heapgrowthlimit=96m, heapsize=192m).
+# Se definen en PRODUCT_SYSTEM_DEFAULT_PROPERTIES para que no sean
+# sobrescritos por los defaults del build system (a diferencia de
+# TARGET_SYSTEM_PROP/system_go.prop).
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapsize=256m
