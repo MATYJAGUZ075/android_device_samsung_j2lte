@@ -117,8 +117,8 @@ ro.ril.gprsclass=10
 # (no es un altavoz, no hace de sink de audio, no hay LE Audio).
 bluetooth.profile.gatt.enabled=true
 bluetooth.profile.a2dp.source.enabled=true
-bluetooth.profile.avrcp.controller.enabled=true
-bluetooth.profile.hfp.hf.enabled=true
+bluetooth.profile.avrcp.controller.enabled=false
+bluetooth.profile.hfp.hf.enabled=false
 bluetooth.profile.hid.host.enabled=true
 bluetooth.profile.hid.device.enabled=true
 bluetooth.profile.pbap.client.enabled=true
@@ -127,14 +127,14 @@ bluetooth.profile.opp.enabled=true
 bluetooth.profile.map.client.enabled=true
 
 bluetooth.profile.a2dp.sink.enabled=false
-bluetooth.profile.avrcp.target.enabled=false
+bluetooth.profile.avrcp.target.enabled=true
 bluetooth.profile.map.server.enabled=false
 bluetooth.profile.pbap.server.enabled=false
 bluetooth.profile.sap.server.enabled=false
 bluetooth.profile.mcp.server.enabled=false
 bluetooth.profile.pan.panu.enabled=false
 bluetooth.profile.hap.client.enabled=false
-bluetooth.profile.hfp.ag.enabled=false
+bluetooth.profile.hfp.ag.enabled=true
 bluetooth.profile.asha.central.enabled=false
 bluetooth.profile.bap.broadcast.assist.enabled=false
 bluetooth.profile.bap.broadcast.source.enabled=false
